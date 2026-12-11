@@ -2,6 +2,7 @@ package config
 
 import (
 	"fmt"
+	"net/url"
 	"os"
 	"strconv"
 )
@@ -44,5 +45,11 @@ func validate(config *Config) error {
 	if config.DSN == "" {
 		return fmt.Errorf("DATABASE_URL is required")
 	}
+
+	u, err := url.Parse(config.DSN)
+	if err != nil || (u.Scheme != "postgres" && u.Scheme != "postgresql") || u.Host == "" {
+		return fmt.Errorf("DATABASE_URL is invalid")
+	}
+
 	return nil
 }

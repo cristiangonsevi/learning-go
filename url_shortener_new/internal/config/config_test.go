@@ -8,11 +8,23 @@ func TestConfig(t *testing.T) {
 		env       map[string]string
 		wantError bool
 	}{{
-		name: "Check DATABASE_URL is present",
+		name: "Valid DATABASE_URL",
+		env: map[string]string{
+			"DATABASE_URL": "postgres://user:pass@localhost:5432/mydb?sslmode=disable",
+		},
+		wantError: false,
+	}, {
+		name: "Invalid DATABASE_URL",
 		env: map[string]string{
 			"DATABASE_URL": "hola",
 		},
-		wantError: false,
+		wantError: true,
+	}, {
+		name: "Missing DATABASE_URL",
+		env: map[string]string{
+			"DATABASE_URL": "",
+		},
+		wantError: true,
 	}}
 
 	for _, tt := range tests {
