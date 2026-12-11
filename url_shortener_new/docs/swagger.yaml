@@ -19,4 +19,10 @@ paths:
       summary: Health Check
       tags:
       - health
+securityDefinitions:
+  BearerAuth:
+    description: Escribe "Bearer {tu_token}"
+    in: header
+    name: Authorization
+    type: apiKey
 swagger: "2.0"

@@ -17,6 +17,10 @@ import (
 // @version 1.0
 // @descripton API para acortar URLs.
 // @BasePath /api
+// @securityDefinitions.apikey BearerAuth
+// @in                         header
+// @name                       Authorization
+// @description                Escribe "Bearer {tu_token}"
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
