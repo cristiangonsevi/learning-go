@@ -2,25 +2,27 @@ package config
 
 import (
 	"fmt"
-	"log"
 	"os"
+	"strconv"
 )
 
 type Config struct {
-	DBHost string
+	DSN       string
+	JWTSecret string
 }
 
-func Load() *Config {
+func Load() (*Config, error) {
 	cfg := &Config{
-		DBHost: getEnvStr("DB_HOST", ""),
+		DSN:       getEnvStr("DATABASE_URL", ""),
+		JWTSecret: getEnvStr("JWT_SECRET", ""),
 	}
 
 	err := validate(cfg)
 	if err != nil {
-		log.Fatal(err)
+		return nil, err
 	}
 
-	return cfg
+	return cfg, nil
 }
 
 func getEnvStr(name string, fallback string) string {
@@ -30,9 +32,17 @@ func getEnvStr(name string, fallback string) string {
 	return fallback
 }
 
+func getEnvInt(name string, fallback int) int {
+	if val, ok := os.LookupEnv(name); ok && val != "" {
+		value, _ := strconv.Atoi(val)
+		return value
+	}
+	return fallback
+}
+
 func validate(config *Config) error {
-	if config.DBHost == "" {
-		return fmt.Errorf("DB_HOST is required")
+	if config.DSN == "" {
+		return fmt.Errorf("DATABASE_URL is required")
 	}
 	return nil
 }
