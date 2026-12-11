@@ -1,0 +1,9 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+full_bin = "sh -c 'set -a; [ -f .env ] && . ./.env; set +a; ./tmp/api'"
+cmd = "go build -o ./tmp/api ./cmd/api/main.go"
+exclude_dir = ["tmp", "vendor"]
+exclude_regex = ["_test.go"]
+include_ext = ["go", "env"]
