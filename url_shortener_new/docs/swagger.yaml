@@ -1,4 +1,11 @@
 basePath: /api
+definitions:
+  server.HealthResponse:
+    properties:
+      message:
+        example: Everything OK
+        type: string
+    type: object
 info:
   contact: {}
   title: URL Shortener API
@@ -13,9 +20,7 @@ paths:
         "200":
           description: OK
           schema:
-            additionalProperties:
-              type: string
-            type: object
+            $ref: '#/definitions/server.HealthResponse'
       summary: Health Check
       tags:
       - health

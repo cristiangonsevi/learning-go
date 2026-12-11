@@ -27,11 +27,15 @@ func NewRouter() http.Handler {
 	return r
 }
 
+type HealthResponse struct {
+	Messsage string `json:"message" example:"Everything OK"`
+}
+
 // @Summary Health Check
 // @Description Verifica estado de la api
 // @Tags health
 // @Produce json
-// @Success 200 {object} map[string]string
+// @Success 200 {object} HealthResponse
 // @Router /health [get]
 func healthHandler(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]string{"message": "ok"})

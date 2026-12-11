@@ -29,12 +29,20 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": {
-                                "type": "string"
-                            }
+                            "$ref": "#/definitions/server.HealthResponse"
                         }
                     }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "server.HealthResponse": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string",
+                    "example": "Everything OK"
                 }
             }
         }
