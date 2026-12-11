@@ -1,0 +1,22 @@
+basePath: /api
+info:
+  contact: {}
+  title: URL Shortener API
+  version: "1.0"
+paths:
+  /health:
+    get:
+      description: Verifica estado de la api
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Health Check
+      tags:
+      - health
+swagger: "2.0"

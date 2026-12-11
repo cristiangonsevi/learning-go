@@ -10,12 +10,14 @@ import (
 type Config struct {
 	DSN       string
 	JWTSecret string
+	Port      int
 }
 
 func Load() (*Config, error) {
 	cfg := &Config{
 		DSN:       getEnvStr("DATABASE_URL", ""),
 		JWTSecret: getEnvStr("JWT_SECRET", ""),
+		Port:      getEnvInt("PORT", 8080),
 	}
 
 	err := validate(cfg)
