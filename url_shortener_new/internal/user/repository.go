@@ -14,7 +14,7 @@ type Repository struct {
 	db *database.Storage
 }
 
-func NewUserRepository(db *database.Storage) *Repository {
+func NewRepository(db *database.Storage) *Repository {
 	return &Repository{db: db}
 }
 

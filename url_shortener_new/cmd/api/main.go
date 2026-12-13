@@ -8,9 +8,12 @@ import (
 	"os/signal"
 	"strconv"
 	"syscall"
+	"time"
 
 	"url_shortener/internal/config"
+	"url_shortener/internal/database"
 	"url_shortener/internal/server"
+	"url_shortener/internal/user"
 )
 
 // @title URL Shortener API
@@ -24,20 +27,28 @@ import (
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
-	// dbCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
-	// defer cancel()
+	dbCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
 	cfg, err := config.Load()
 	if err != nil {
 		log.Fatal(err)
 	}
-	// storage, err := database.NewPostgres(dbCtx, cfg.DSN)
-	// if err != nil {
-	// 	log.Fatal(err)
-	// }
+	storage, err := database.NewPostgres(dbCtx, cfg.DSN)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	userRepo := user.NewRepository(storage)
+	userService := user.NewService(userRepo)
+	userHandler := user.NewHandler(userService)
+
+	handlers := &server.Handlers{
+		User: userHandler,
+	}
 
 	srv := &http.Server{
 		Addr:    ":" + strconv.Itoa(cfg.Port),
-		Handler: server.NewRouter(),
+		Handler: server.NewRouter(*handlers),
 	}
 
 	go func() {

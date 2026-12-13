@@ -8,11 +8,16 @@ import (
 
 	_ "url_shortener/docs"
 	"url_shortener/internal/httputil"
+	"url_shortener/internal/user"
 
 	httpSwagger "github.com/swaggo/http-swagger/v2"
 )
 
-func NewRouter() http.Handler {
+type Handlers struct {
+	User *user.Handler
+}
+
+func NewRouter(h Handlers) http.Handler {
 	r := chi.NewRouter()
 
 	r.Use(middleware.Logger)
@@ -22,6 +27,7 @@ func NewRouter() http.Handler {
 
 	r.Route("/api", func(r chi.Router) {
 		r.Get("/health", healthHandler)
+		r.Route("/users", h.User.RegisterRoutes)
 	})
 
 	return r
