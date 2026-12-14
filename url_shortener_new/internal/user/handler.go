@@ -19,6 +19,12 @@ func NewHandler(service *Service) *Handler {
 	}
 }
 
+// @Summary Create user
+// @Description Create user
+// @Tags user
+// @Produce json
+// @Success 200 {object} CreateUserRequest
+// @Router /api/users [post]
 func (h *Handler) Create(w http.ResponseWriter, r *http.Request) {
 	var req CreateUserRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {

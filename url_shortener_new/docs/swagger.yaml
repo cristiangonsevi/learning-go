@@ -6,11 +6,33 @@ definitions:
         example: Everything OK
         type: string
     type: object
+  user.CreateUserRequest:
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      password:
+        type: string
+    type: object
 info:
   contact: {}
   title: URL Shortener API
   version: "1.0"
 paths:
+  /api/users:
+    post:
+      description: Create user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/user.CreateUserRequest'
+      summary: Create user
+      tags:
+      - user
   /health:
     get:
       description: Verifica estado de la api

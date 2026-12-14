@@ -7,6 +7,7 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 
 	_ "url_shortener/docs"
+	"url_shortener/internal/auth"
 	"url_shortener/internal/httputil"
 	"url_shortener/internal/user"
 
@@ -15,6 +16,7 @@ import (
 
 type Handlers struct {
 	User *user.Handler
+	Auth *auth.Handler
 }
 
 func NewRouter(h Handlers) http.Handler {
@@ -27,6 +29,7 @@ func NewRouter(h Handlers) http.Handler {
 
 	r.Route("/api", func(r chi.Router) {
 		r.Get("/health", healthHandler)
+		r.Route("/auth", h.Auth.RegisterRoutes)
 		r.Route("/users", h.User.RegisterRoutes)
 	})
 
