@@ -2,6 +2,7 @@ package httputil
 
 import (
 	"errors"
+	"log"
 	"net/http"
 )
 
@@ -25,5 +26,6 @@ func WriteError(w http.ResponseWriter, err error) {
 		WriteJSON(w, appErr.Code, map[string]string{"error": appErr.Message})
 		return
 	}
+	log.Println("Error in request ", err)
 	WriteJSON(w, http.StatusInternalServerError, map[string]string{"error": "internal server error"})
 }
