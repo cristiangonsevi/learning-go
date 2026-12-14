@@ -1,5 +1,21 @@
 basePath: /api
 definitions:
+  auth.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  auth.LoginResponse:
+    properties:
+      email:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+    type: object
   server.HealthResponse:
     properties:
       message:
@@ -20,17 +36,24 @@ info:
   title: URL Shortener API
   version: "1.0"
 paths:
-  /api/users:
+  /auth/login:
     post:
-      description: Create user
+      description: Auth login endpoint
+      parameters:
+      - description: Login credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auth.LoginRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/user.CreateUserRequest'
-      summary: Create user
+            $ref: '#/definitions/auth.LoginResponse'
+      summary: Auth login
       tags:
       - user
   /health:
@@ -46,6 +69,19 @@ paths:
       summary: Health Check
       tags:
       - health
+  /users:
+    post:
+      description: Create user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/user.CreateUserRequest'
+      summary: Create user
+      tags:
+      - user
 securityDefinitions:
   BearerAuth:
     description: Escribe "Bearer {tu_token}"

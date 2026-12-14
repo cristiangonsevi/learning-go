@@ -10,6 +10,7 @@ import (
 	"syscall"
 	"time"
 
+	"url_shortener/internal/auth"
 	"url_shortener/internal/config"
 	"url_shortener/internal/database"
 	"url_shortener/internal/server"
@@ -42,8 +43,13 @@ func main() {
 	userService := user.NewService(userRepo)
 	userHandler := user.NewHandler(userService)
 
+	authRepo := auth.NewRepository(storage)
+	authService := auth.NewService(authRepo)
+	authHandler := auth.NewHandler(authService)
+
 	handlers := &server.Handlers{
 		User: userHandler,
+		Auth: authHandler,
 	}
 
 	srv := &http.Server{

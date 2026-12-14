@@ -19,6 +19,13 @@ func NewHandler(service *Service) *Handler {
 	}
 }
 
+// @Summary Auth login
+// @Description Auth login endpoint
+// @Tags user
+// @Produce json
+// @Param request body LoginRequest true "Login credentials"
+// @Success 200 {object} LoginResponse
+// @Router /auth/login [post]
 func (h *Handler) Login(w http.ResponseWriter, r *http.Request) {
 	var req LoginRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -27,7 +34,7 @@ func (h *Handler) Login(w http.ResponseWriter, r *http.Request) {
 	}
 	user, err := h.service.Login(r.Context(), req)
 	if err != nil {
-		httputil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": err})
+		httputil.WriteError(w, err)
 		return
 	}
 	httputil.WriteJSON(w, http.StatusOK, map[string]any{"data": user})
